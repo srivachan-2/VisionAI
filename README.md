@@ -1,9 +1,5 @@
 # VisionAI — Object Detection Studio
 
-## Preview
-
-![VisionAI Object Detection Demo](docs/demo.webp)
-
 **Browser-based AI object detection with real-time camera support and extended everyday object recognition.**
 
 ![Version](https://img.shields.io/badge/Version-2.4-blue)
