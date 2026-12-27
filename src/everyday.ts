@@ -14,7 +14,7 @@ async function load(){
   const chunks=[]
   for(let i=0;i<8;i++){
     self.postMessage({progress:'Loading everyday model · '+(i+1)+'/8'})
-    const r=await fetch('/everyday-'+i+'.bin')
+    const r=await fetch(import.meta.env.BASE_URL+'everyday-'+i+'.bin')
     if(!r.ok)throw Error('Model unavailable')
     chunks.push(await r.arrayBuffer())
   }

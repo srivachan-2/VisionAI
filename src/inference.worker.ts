@@ -7,7 +7,7 @@ ort.env.wasm.wasmPaths={wasm:new URL(wasm,self.location.href).href}
 let session:ort.InferenceSession|undefined
 let gpu='gpu' in navigator
 async function run(input:ort.Tensor){
-  session??=await ort.InferenceSession.create('/yolox_nano.onnx',{executionProviders:[gpu?'webgpu':'wasm']})
+  session??=await ort.InferenceSession.create(import.meta.env.BASE_URL+'yolox_nano.onnx',{executionProviders:[gpu?'webgpu':'wasm']})
   const out=await session.run({[session.inputNames[0]]:input})
   return out[session.outputNames[0]].data as Float32Array
 }
